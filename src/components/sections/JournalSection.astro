@@ -1,21 +1,27 @@
 ---
 import ArrowIcon from "@/assets/ArrowIcon.astro";
 import Button from "../ui/Button.astro";
+import { getI18N } from "@/i18n";
+
+const { currentLocale } = Astro;
+const i18n = getI18N({ currentLocale });
+
+console.log(i18n.JOURNAL.SUBHEADING);
 ---
 
 <div class="journal-wrapper relative w-full lg:absolute max-lg:h-screen">
   <section class="journal-section absolute h-screen w-full inset-0 max-lg:sticky max-lg:top-0 max-lg:inset-auto max-lg:h-screen z-10">
     <div class="journal-text absolute inset-0 z-10 flex flex-col gap-26 items-center justify-center text-center px-6 pointer-events-auto">
       <div class="max-w-6xl flex flex-col items-center justify-center">
-        <h2 class="lg:text-[12rem] leading-relaxed text-6xl md:text-8xl font-altesse font-light show-text">
+        <h2 class="lg:text-[12rem] leading-relaxed text-6xl md:text-8xl font-altesse font-light">
           Canapé Journal
         </h2>
         <div class="max-w-md px-2 w-full">
           <p class="font-bold uppercase mb-5 show-text">
-            Del concepto a la mesa
+            {i18n.JOURNAL.SUBHEADING}
           </p>
           <p class="font-medium uppercase show-text">
-            SUSCRIBITE A NUESTRO NEWSLETTER Y RECIBÍ LA MEJOR INFORMACIÓN
+            {i18n.JOURNAL.DESCRIPTION}
           </p>
         </div>
       </div>
@@ -24,11 +30,11 @@ import Button from "../ui/Button.astro";
         <input
           type="email"
           name="email"
-          placeholder="TUMAIL@GMAIL.COM"
+          placeholder={i18n.JOURNAL.EMAIL.PLACEHOLDER}
           required
           class="text-center placeholder:text-center text-xl w-full placeholder:text-custom-red focus:placeholder:text-custom-red/20 border-b focus:outline-none focus:shadow-[inset_0_-1px_0_0_var(--color-custom-red)]"
         />
-        <Button>Suscribirme</Button>
+        <Button>{i18n.JOURNAL.BUTTON}</Button>
         <ArrowIcon class="text-custom-red size-14 mt-10" />
       </div>
     </div>

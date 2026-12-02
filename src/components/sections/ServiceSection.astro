@@ -1,6 +1,7 @@
 ---
 import ArrowIcon from "@/assets/ArrowIcon.astro";
 import { getI18N } from "@/i18n/";
+import Button from "../ui/Button.astro";
 
 const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
@@ -16,6 +17,8 @@ const images = [
   "/images/service-7.webp",
   "/images/service-8.webp",
 ];
+
+const whatsapp = i18n.CONTACT.LINKS.find((link) => link.name === "whatsapp");
 ---
 
 <div class="service-wrapper relative w-full lg:absolute max-lg:h-[330vh]">
@@ -32,7 +35,7 @@ const images = [
     max-lg:sticky
     max-lg:top-0"
   >
-    <div class="service-images flex flex-row gap-4 lg:absolute fixed max-lg:items-center max-lg:top-0 overflow-visible max-lg:h-screen">
+    <div class="service-images flex flex-row gap-4 lg:absolute fixed max-lg:items-center max-lg:top-0 z-10 overflow-visible max-lg:h-screen">
       {images.map((image) => (
         <div class="service-image h-[calc(80vh)] gap-4 pointer-events-none shrink-0">
           <img
@@ -70,6 +73,9 @@ const images = [
             </li>
           ))}
         </ul>
+        <Button class="text-lg" href={whatsapp?.href} blank>
+          {i18n.SERVICES.CTA}
+        </Button>
       </div>
 
       <ArrowIcon class="size-14 lg:mt-4" />

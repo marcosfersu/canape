@@ -20,11 +20,11 @@
   },
   "HEADER": {
     "NAVIGATION": {
-      "MANIFESTO": "MANIFIESTO",
+      "MANIFESTO": "MANIFESTO",
       "CONCEPTLAB": "CONCEPT LAB",
-      "SERVICIOS": "SERVICIOS",
-      "DETRASCANAPE": "DETRÁS DE CANAPÉ",
-      "CONTACT": "CONTACTO"
+      "SERVICIOS": "SERVIÇOS",
+      "DETRASCANAPE": "POR TRÁS DA CANAPÉ",
+      "CONTACT": "CONTATO"
     },
     "SOCIAL": {
       "INSTAGRAM": "INSTAGRAM",
@@ -37,7 +37,7 @@
       "PT": "PT"
     },
     "THEME": {
-      "TOGGLE": "CAMBIAR EL MOOD"
+      "TOGGLE": "MUDAR O MOOD"
     },
     "HERO": {
       "LINE_1": "CREATIVE STUDIO",
@@ -59,32 +59,33 @@
   "HOSPITALITY": {
     "TITLE_1": "A arte de receber bem",
     "TITLE_2": "Hospitalidade com personalidade",
-    "DESCRIPTION": "Criamos encontros e atmosferas com identidade, onde cada detalhe torna a experiência especial",
+    "DESCRIPTION": "Criamos encontros e atmosferas com identidade, onde cada detalhe torna a experiência especial.",
     "CTA": "conheça nosso universo"
   },
   "CREATE": {
     "TITLE_1": "Concept Lab: Do conceito à mesa",
-    "TITLE_2": "Não fazemos eventos, criamos universos",
+    "TITLE_2": ["Não fazemos eventos,", "criamos universos"],
     "DESCRIPTION": "No Concept Lab, desenvolvemos e construímos identidades para nossos clientes, transformando ideias em experiências tangíveis que as pessoas lembram.",
     "ROLES": ["Curadoria", "Direção de Arte", "Produção", "Logística"]
   },
   "SERVICES": {
-    "TITLE": "Serviços",
-    "HEADING": "o que fazemos",
+    "TITLE": "NOSSOS SERVIÇOS",
+    "HEADING": ["Damos forma", "a cada ideia"],
     "ITEMS": [
       {
-        "TITLE": "experiências de marca",
-        "DESCRIPTION": "sua marca tem uma história para contar. nós fazemos com que ela seja vivida. criamos lançamentos, ativações, pop-ups e aniversários que traduzem sua identidade em experiências marcantes."
+        "TITLE": "design & produção integral de eventos",
+        "DESCRIPTION": "você traz o motivo, nós cuidamos do resto. casamentos, destination weddings, celebrações privadas e eventos corporativos, da primeira ideia ao último detalhe."
       },
       {
         "TITLE": "direção criativa & consultoria em hospitalidade",
-        "DESCRIPTION": "um novo olhar para dar direção ao seu projeto. desenvolvemos conceitos, definimos atmosferas e aprimoramos a forma de receber. da abertura de um novo espaço à reinvenção de um espaço existente, unimos criatividade e experiência operacional para que cada ideia tenha identidade e funcione na prática."
+        "DESCRIPTION": "um novo olhar para dar direção ao seu projeto. desenvolvemos conceitos, definimos atmosferas e aprimoramos a forma de receber. unimos criatividade e experiência operacional para criar ideias com identidade que funcionam na prática."
       },
       {
-        "TITLE": "design & produção integral de eventos",
-        "DESCRIPTION": "você traz o motivo. nós cuidamos do resto. criamos e produzimos casamentos, destination weddings, celebrações privadas e eventos corporativos, da primeira ideia ao último detalhe."
+        "TITLE": "experiências de marca",
+        "DESCRIPTION": "sua marca tem uma história para contar. nós fazemos com que ela seja vivida. criamos lançamentos, ativações, pop-ups e aniversários que traduzem sua identidade em experiências marcantes."
       }
-    ]
+    ],
+    "CTA": "Conte-nos sua ideia"
   },
   "ABOUT": {
     "HEADING": "Por trás da Canapé",
@@ -93,5 +94,43 @@
     "BIO_1": "Meu olhar foi moldado pela formação em design industrial e por anos de experiência em hospitalidade e gastronomia. Entendo cada projeto como um todo: a ideia, o espaço, o ritmo, os detalhes e, acima de tudo, a forma como as pessoas o vivenciam.",
     "BIO_2": "Gosto de lugares com personalidade, de escolhas que fazem sentido e de uma hospitalidade generosa, onde todos possam encontrar seu lugar.",
     "BIO_3": "A Canapé nasce dessa maneira de olhar e criar: misturar o que herdamos com o inesperado para criar encontros e atmosferas com identidade própria."
+  },
+  "JOURNAL": {
+    "HEADING": "Canapé Journal",
+    "SUBHEADING": "Do conceito à mesa",
+    "DESCRIPTION": "INSCREVA-SE NA NOSSA NEWSLETTER E RECEBA AS MELHORES NOVIDADES",
+    "EMAIL": {
+      "PLACEHOLDER": "SEUEMAIL@GMAIL.COM",
+      "NAME": "email",
+      "TYPE": "email"
+    },
+    "BUTTON": "Inscrever-me"
+  },
+  "CONTACT": {
+    "HEADING1": "Entre",
+    "HEADING2": "A porta está aberta.",
+    "LINKS": [
+      {
+        "name": "whatsapp",
+        "label": "WHATSAPP",
+        "href": "https://wa.me/5493524410888?text=Hola%2C%20llegu%C3%A9%20desde%20la%20web%20de%20Canap%C3%A9%20%E2%9C%A6%20Tengo%20una%20idea%20dando%20vueltas%20y%20me%20gustar%C3%ADa%20contarles%20un%20poco%20m%C3%A1s.",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "name": "mail",
+        "label": "EMAIL",
+        "href": "mailto:tu-correo@example.com",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "name": "instagram",
+        "label": "INSTAGRAM",
+        "href": "https://instagram.com/holacanape",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    ]
   }
 }

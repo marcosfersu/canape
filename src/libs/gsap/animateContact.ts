@@ -21,6 +21,8 @@ export const animateContact = (
   const translationValue =
     computedStyle.getPropertyValue("--contact-translate").trim() || "100vw";
 
+  console.log(computedStyle);
+
   const showText = animateShowText(section, start + 26);
 
   if (!showText) return;
@@ -32,8 +34,21 @@ export const animateContact = (
   });
 
   tl.fromTo(
+    section,
+    {
+      yPercent: 100,
+    },
+    {
+      yPercent: 0,
+      ease: "none",
+      duration: 10,
+    },
+    start,
+  );
+
+  tl.fromTo(
     images.filter((_, i) => i !== 1),
-    { y: `-${translationValue}` },
+    { y: `-200vh` },
     {
       y: 0,
       ease: "none",

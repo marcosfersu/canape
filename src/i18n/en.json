@@ -20,11 +20,11 @@
   },
   "HEADER": {
     "NAVIGATION": {
-      "MANIFESTO": "MANIFIESTO",
+      "MANIFESTO": "MANIFESTO",
       "CONCEPTLAB": "CONCEPT LAB",
-      "SERVICIOS": "SERVICIOS",
-      "DETRASCANAPE": "DETRÁS DE CANAPÉ",
-      "CONTACT": "CONTACTO"
+      "SERVICIOS": "SERVICES",
+      "DETRASCANAPE": "BEHIND CANAPÉ",
+      "CONTACT": "CONTACT"
     },
     "SOCIAL": {
       "INSTAGRAM": "INSTAGRAM",
@@ -37,7 +37,7 @@
       "PT": "PT"
     },
     "THEME": {
-      "TOGGLE": "CAMBIAR EL MOOD"
+      "TOGGLE": "CHANGE THE MOOD"
     },
     "HERO": {
       "LINE_1": "CREATIVE STUDIO",
@@ -64,27 +64,28 @@
   },
   "CREATE": {
     "TITLE_1": "Concept Lab: From concept to table",
-    "TITLE_2": "We don't plan events, we create worlds",
+    "TITLE_2": ["We don't plan events,", "we create worlds"],
     "DESCRIPTION": "At Concept Lab, we develop and shape identities for our clients, turning ideas into tangible experiences that people remember.",
     "ROLES": ["Curation", "Art Direction", "Production", "Logistics"]
   },
   "SERVICES": {
-    "TITLE": "Services",
-    "HEADING": "what we do",
+    "TITLE": "OUR SERVICES",
+    "HEADING": ["We bring shape", "to every idea"],
     "ITEMS": [
       {
-        "TITLE": "brand experiences",
-        "DESCRIPTION": "your brand has a story to tell. we bring it to life. we create launches, activations, pop-ups and anniversaries that turn brand identity into memorable, distinctive experiences."
+        "TITLE": "end-to-end event design & production",
+        "DESCRIPTION": "you bring the occasion, we take care of the rest. weddings, destination weddings, private celebrations and corporate events, from the first idea to the final detail."
       },
       {
         "TITLE": "creative direction & hospitality consulting",
-        "DESCRIPTION": "a fresh perspective to give your project direction. we develop concepts, shape atmospheres and rethink the art of welcoming people. from opening a new space to reinventing an existing one, we combine creativity and operational expertise to make every idea distinctive and practical."
+        "DESCRIPTION": "a fresh perspective to give your project direction. we develop concepts, atmospheres and ways of welcoming people that bring together creativity and operational expertise: distinctive ideas that work in practice."
       },
       {
-        "TITLE": "end-to-end event design & production",
-        "DESCRIPTION": "you bring the occasion. we take care of the rest. we design and produce weddings, destination weddings, private celebrations and corporate events, from the first idea to the final detail."
+        "TITLE": "brand experiences",
+        "DESCRIPTION": "your brand has a story to tell. we bring it to life. we create launches, activations, pop-ups and anniversaries that translate its identity into distinctive experiences."
       }
-    ]
+    ],
+    "CTA": "Tell us about your idea"
   },
   "ABOUT": {
     "HEADING": "Behind Canapé",
@@ -93,5 +94,43 @@
     "BIO_1": "My perspective was shaped by a background in industrial design and years of experience in hospitality and gastronomy. I see every project as a whole: the idea, the space, the rhythm, the details and, above all, how people experience it.",
     "BIO_2": "I'm drawn to places with character, thoughtful decisions and generous hospitality, where everyone can feel they belong.",
     "BIO_3": "Canapé grew out of this way of seeing and creating: blending the familiar with the unexpected to craft gatherings and atmospheres with a distinct identity."
+  },
+  "JOURNAL": {
+    "HEADING": "Canapé Journal",
+    "SUBHEADING": "From concept to table",
+    "DESCRIPTION": "SUBSCRIBE TO OUR NEWSLETTER AND GET THE LATEST UPDATES",
+    "EMAIL": {
+      "PLACEHOLDER": "YOURMAIL@GMAIL.COM",
+      "NAME": "email",
+      "TYPE": "email"
+    },
+    "BUTTON": "Subscribe"
+  },
+  "CONTACT": {
+    "HEADING1": "Come in",
+    "HEADING2": "The door is always open.",
+    "LINKS": [
+      {
+        "name": "whatsapp",
+        "label": "WHATSAPP",
+        "href": "https://wa.me/5493524410888?text=Hola%2C%20llegu%C3%A9%20desde%20la%20web%20de%20Canap%C3%A9%20%E2%9C%A6%20Tengo%20una%20idea%20dando%20vueltas%20y%20me%20gustar%C3%ADa%20contarles%20un%20poco%20m%C3%A1s.",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "name": "mail",
+        "label": "EMAIL",
+        "href": "mailto:tu-correo@example.com",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      },
+      {
+        "name": "instagram",
+        "label": "INSTAGRAM",
+        "href": "https://instagram.com/holacanape",
+        "target": "_blank",
+        "rel": "noopener noreferrer"
+      }
+    ]
   }
 }

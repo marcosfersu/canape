@@ -84,8 +84,10 @@
         "TITLE": "experiencias de marca",
         "DESCRIPTION": "tu marca tiene algo para contar. hacemos que se viva. creamos lanzamientos, activaciones, pop-ups y aniversarios que traducen su identidad en experiencias con carácter."
       }
-    ]
+    ],
+    "CTA": "Contanos tu idea"
   },
+
   "ABOUT": {
     "HEADING": "Detrás de Canapé",
     "NAME": "Esteban Bravo",
@@ -94,11 +96,20 @@
     "BIO_2": "Me interesan los lugares con carácter, las decisiones que tienen sentido y una hospitalidad generosa, donde todos puedan encontrar su lugar.",
     "BIO_3": "Canapé nace de esa manera de mirar y de hacer: mezclar lo heredado con lo inesperado para crear encuentros y atmósferas con una identidad propia."
   },
+  "JOURNAL": {
+    "HEADING": "Canapé Journal",
+    "SUBHEADING": "Del concepto a la mesa",
+    "DESCRIPTION": "SUSCRIBITE A NUESTRO NEWSLETTER Y RECIBÍ LA MEJOR INFORMACIÓN",
+    "EMAIL": {
+      "PLACEHOLDER": "TUMAIL@GMAIL.COM",
+      "NAME": "email",
+      "TYPE": "email"
+    },
+    "BUTTON": "Suscribirme"
+  },
   "CONTACT": {
-    "TITLE": "Hablemos",
-    "SUBTITLE": "¿Tenés una idea dando vueltas?",
-    "DESCRIPTION": "Nos encantaría conocerla. Contanos qué imaginás y creemos juntos una experiencia con identidad propia.",
-    "CTA": "EMPECEMOS A CREAR",
+    "HEADING1": "Pasá",
+    "HEADING2": "La puerta está abierta.",
     "LINKS": [
       {
         "name": "whatsapp",
