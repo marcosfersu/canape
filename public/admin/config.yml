@@ -3,7 +3,7 @@ backend:
   repo: marcosfersu/canape
   branch: main
   base_url: https://decap-proxy.marcos-fersu.workers.dev
-  auth_endpoint: auth
+  auth_endpoint: /auth
 
 site_url: https://holacanape.com
 display_url: https://holacanape.com
@@ -1167,31 +1167,32 @@ collections:
                     name: "rel"
                     widget: "string"
 
+  - name: "gallery"
+    label: "Galería de imágenes"
+    description: "Administrá las imágenes de las secciones Create, About y Services."
+    files:
       - name: "gallery"
-        label: "Galería de imágenes"
-        description: "Administrá las imágenes de las secciones Create y About."
-        files:
-          - name: "gallery"
-            label: "Imágenes de la galería"
-            file: "src/data/gallery.json"
-            format: "json"
-            fields:
-              - label: "Create"
-                name: "create"
-                widget: "list"
-                field:
-                  label: "Imagen"
-                  name: "image"
-                  widget: "image"
-                  media_folder: "/public/images/uploads"
-                  public_folder: "/images/uploads"
+        label: "Imágenes de la galería"
+        file: "src/data/gallery.json"
+        format: json
+        fields:
+          - label: "Create"
+            name: "create"
+            widget: "list"
+            field:
+              label: "Imagen"
+              widget: "image"
 
-              - label: "About"
-                name: "about"
-                widget: "list"
-                field:
-                  label: "Imagen"
-                  name: "image"
-                  widget: "image"
-                  media_folder: "/public/images/uploads"
-                  public_folder: "/images/uploads"
+          - label: "About"
+            name: "about"
+            widget: "list"
+            field:
+              label: "Imagen"
+              widget: "image"
+
+          - label: "Services"
+            name: "service"
+            widget: "list"
+            field:
+              label: "Imagen"
+              widget: "image"
