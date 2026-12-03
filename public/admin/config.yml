@@ -1181,6 +1181,7 @@ collections:
             widget: "list"
             field:
               label: "Imagen"
+              name: "image"
               widget: "image"
 
           - label: "About"
@@ -1188,6 +1189,7 @@ collections:
             widget: "list"
             field:
               label: "Imagen"
+              name: "image"
               widget: "image"
 
           - label: "Services"
@@ -1195,4 +1197,5 @@ collections:
             widget: "list"
             field:
               label: "Imagen"
+              name: "image"
               widget: "image"
