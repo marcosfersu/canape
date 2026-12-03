@@ -1173,7 +1173,7 @@ collections:
     files:
       - name: "gallery"
         label: "Imágenes de la galería"
-        file: "src/data/gallery.json"
+        file: "src/i18n/gallery.json"
         format: json
         fields:
           - label: "Create"
