@@ -9,10 +9,9 @@ export const animateHero = (
   if (!section) return;
 
   // Elements
-  const bg = section.querySelector(".hero-bg") as HTMLElement;
+  const bg = document.querySelector(".hero-bg") as HTMLElement;
   const text = section.querySelector(".hero-text") as HTMLElement;
   const logo = section.querySelector(".logo") as HTMLElement;
-  // const video = section.querySelector(".hero-video") as HTMLElement;
 
   const header = document.querySelector("header") as HTMLElement;
   const headerBox = document.querySelector(".header-box") as HTMLElement;
@@ -37,12 +36,8 @@ export const animateHero = (
     gsap.set(textLeft, { opacity: 0, x: -100 });
   }
 
-  // gsap.set(video, {
-  //   clipPath: "inset(100% 0% 0% 0%)",
-  // });
-
   // Intro callbacks
-  gsap.delayedCall(0.5, () => {
+  gsap.delayedCall(0.3, () => {
     gsap.set(bg, { opacity: 0, display: "none" });
     animateHeroTyping(0.3, 0.04, 0.35, 8);
   });
@@ -100,28 +95,6 @@ export const animateHero = (
     },
     start + 1,
   );
-
-  // Video reveal
-  // tl.to(
-  //   video,
-  //   {
-  //     clipPath: "inset(0% 0% 0% 0%)",
-  //     duration: 5,
-  //     ease: "none",
-  //   },
-  //   start + 4,
-  // );
-
-  // Video hide
-  // tl.to(
-  //   video,
-  //   {
-  //     clipPath: "inset(0% 0% 100% 0%)",
-  //     duration: 5,
-  //     ease: "none",
-  //   },
-  //   start + 10,
-  // );
 
   // Text scale up
   tl.to(

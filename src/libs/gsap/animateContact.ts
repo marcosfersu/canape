@@ -21,8 +21,6 @@ export const animateContact = (
   const translationValue =
     computedStyle.getPropertyValue("--contact-translate").trim() || "100vw";
 
-  console.log(computedStyle);
-
   const showText = animateShowText(section, start + 26);
 
   if (!showText) return;

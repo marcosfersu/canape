@@ -17,7 +17,6 @@ import { animateCreateMobile } from "./mobile/animateCreateMobile";
 import { animateServiceMobile } from "./mobile/animateServiceMobile";
 import { animateAboutMobile } from "./mobile/animateAboutMobile";
 import { animateJournalMobile } from "./mobile/animateJournalMobile";
-import { animateLoopMobile } from "./mobile/animateLoopMobile";
 import { animateContactMobile } from "./mobile/animateContactMobile";
 
 let homeTimeline: gsap.core.Timeline | null = null;
