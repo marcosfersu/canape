@@ -1,22 +1,22 @@
 {
-  "SEO_TITLE_1": "Canapé",
+  "SEO_TITLE_1": "Canapé2",
   "SEO_TITLE_2": "- Creative Events & Hospitality Studio",
   "SEO_DESCRIPTION": "A creative studio from Mendoza, Argentina, specializing in events, brand experiences and hospitality. We create distinctive experiences that connect people and cultures.",
   "SEO": {
-    "HOME_TITLE": "Canapé - Creative Events & Hospitality Studio",
-    "HOME_DESCRIPTION": "A creative studio from Mendoza, Argentina, specializing in events, brand experiences and hospitality.",
-    "UNIVERSE_TITLE": "Universe - Canapé",
-    "UNIVERSE_DESCRIPTION": "Discover the world of Canapé, a creative studio specializing in events, experiences and hospitality.",
-    "CONTACT_TITLE": "Contact - Canapé",
-    "CONTACT_DESCRIPTION": "Get in touch with Canapé to create events, brand experiences and hospitality concepts.",
-    "LEGAL_NOTICE_TITLE": "Legal Notice - Canapé",
-    "LEGAL_NOTICE_DESCRIPTION": "Read the legal terms and responsibilities associated with using the Canapé website.",
     "PRIVACY_POLICY_TITLE": "Privacy Policy - Canapé",
+    "UNIVERSE_DESCRIPTION": "Discover the world of Canapé, a creative studio specializing in events, experiences and hospitality.",
     "PRIVACY_POLICY_DESCRIPTION": "Learn how Canapé collects, uses and protects users' personal data.",
     "COOKIES_TITLE": "Cookie Policy - Canapé",
     "COOKIES_DESCRIPTION": "Learn how cookies and similar technologies are used on the Canapé website.",
+    "LEGAL_NOTICE_TITLE": "Legal Notice - Canapé",
+    "HOME_TITLE": "Canapé - Creative Events & Hospitality Studio",
+    "CONTACT_TITLE": "Contact - Canapé",
     "ERROR_404_TITLE": "404 Page Not Found - Canapé",
-    "ERROR_404_DESCRIPTION": "The page you're looking for doesn't exist or isn't available. Return to the homepage or contact Canapé."
+    "LEGAL_NOTICE_DESCRIPTION": "Read the legal terms and responsibilities associated with using the Canapé website.",
+    "HOME_DESCRIPTION": "A creative studio from Mendoza, Argentina, specializing in events, brand experiences and hospitality.",
+    "CONTACT_DESCRIPTION": "Get in touch with Canapé to create events, brand experiences and hospitality concepts.",
+    "ERROR_404_DESCRIPTION": "The page you're looking for doesn't exist or isn't available. Return to the homepage or contact Canapé.",
+    "UNIVERSE_TITLE": "Universe - Canapé"
   },
   "HEADER": {
     "NAVIGATION": {
@@ -64,13 +64,24 @@
   },
   "CREATE": {
     "TITLE_1": "Concept Lab: From concept to table",
-    "TITLE_2": ["We don't plan events,", "we create worlds"],
+    "TITLE_2": [
+      "We don't plan events,",
+      "we create worlds"
+    ],
     "DESCRIPTION": "At Concept Lab, we develop and shape identities for our clients, turning ideas into tangible experiences that people remember.",
-    "ROLES": ["Curation", "Art Direction", "Production", "Logistics"]
+    "ROLES": [
+      "Curation",
+      "Art Direction",
+      "Production",
+      "Logistics"
+    ]
   },
   "SERVICES": {
     "TITLE": "OUR SERVICES",
-    "HEADING": ["We bring shape", "to every idea"],
+    "HEADING": [
+      "We bring shape",
+      "to every idea"
+    ],
     "ITEMS": [
       {
         "TITLE": "end-to-end event design & production",
