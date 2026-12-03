@@ -1,0 +1,402 @@
+backend:
+  name: github
+  repo: marcosfersu/canape
+  branch: main
+  base_url: https://decap-proxy.marcos-fersu.workers.dev
+  auth_endpoint: /auth
+
+site_url: https://holacanape.com
+display_url: https://holacanape.com
+
+locale: es
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "canape_content"
+    label: "Canapé Content"
+    description: "Edit the content of the Canapé website."
+    files:
+      - name: "english"
+        label: "English"
+        file: "src/i18n/en.json"
+        format: json
+        fields:
+          - label: "SEO Title 1"
+            name: "SEO_TITLE_1"
+            widget: "string"
+
+          - label: "SEO Title 2"
+            name: "SEO_TITLE_2"
+            widget: "string"
+
+          - label: "SEO Description"
+            name: "SEO_DESCRIPTION"
+            widget: "text"
+
+          - label: "SEO"
+            name: "SEO"
+            widget: "object"
+            fields:
+              - label: "Home Title"
+                name: "HOME_TITLE"
+                widget: "string"
+
+              - label: "Home Description"
+                name: "HOME_DESCRIPTION"
+                widget: "text"
+
+              - label: "Universe Title"
+                name: "UNIVERSE_TITLE"
+                widget: "string"
+
+              - label: "Universe Description"
+                name: "UNIVERSE_DESCRIPTION"
+                widget: "text"
+
+              - label: "Contact Title"
+                name: "CONTACT_TITLE"
+                widget: "string"
+
+              - label: "Contact Description"
+                name: "CONTACT_DESCRIPTION"
+                widget: "text"
+
+              - label: "Legal Notice Title"
+                name: "LEGAL_NOTICE_TITLE"
+                widget: "string"
+
+              - label: "Legal Notice Description"
+                name: "LEGAL_NOTICE_DESCRIPTION"
+                widget: "text"
+
+              - label: "Privacy Policy Title"
+                name: "PRIVACY_POLICY_TITLE"
+                widget: "string"
+
+              - label: "Privacy Policy Description"
+                name: "PRIVACY_POLICY_DESCRIPTION"
+                widget: "text"
+
+              - label: "Cookie Policy Title"
+                name: "COOKIES_TITLE"
+                widget: "string"
+
+              - label: "Cookie Policy Description"
+                name: "COOKIES_DESCRIPTION"
+                widget: "text"
+
+              - label: "404 Title"
+                name: "ERROR_404_TITLE"
+                widget: "string"
+
+              - label: "404 Description"
+                name: "ERROR_404_DESCRIPTION"
+                widget: "text"
+
+          - label: "Header"
+            name: "HEADER"
+            widget: "object"
+            fields:
+              - label: "Navigation"
+                name: "NAVIGATION"
+                widget: "object"
+                fields:
+                  - label: "Manifesto"
+                    name: "MANIFESTO"
+                    widget: "string"
+
+                  - label: "Concept Lab"
+                    name: "CONCEPTLAB"
+                    widget: "string"
+
+                  - label: "Services"
+                    name: "SERVICIOS"
+                    widget: "string"
+
+                  - label: "Behind Canapé"
+                    name: "DETRASCANAPE"
+                    widget: "string"
+
+                  - label: "Contact"
+                    name: "CONTACT"
+                    widget: "string"
+
+              - label: "Social"
+                name: "SOCIAL"
+                widget: "object"
+                fields:
+                  - label: "Instagram"
+                    name: "INSTAGRAM"
+                    widget: "string"
+
+                  - label: "Email"
+                    name: "EMAIL"
+                    widget: "string"
+
+                  - label: "WhatsApp"
+                    name: "WHATSAPP"
+                    widget: "string"
+
+              - label: "Languages"
+                name: "LANGUAGES"
+                widget: "object"
+                fields:
+                  - label: "Spanish"
+                    name: "ES"
+                    widget: "string"
+
+                  - label: "English"
+                    name: "EN"
+                    widget: "string"
+
+                  - label: "Portuguese"
+                    name: "PT"
+                    widget: "string"
+
+              - label: "Theme"
+                name: "THEME"
+                widget: "object"
+                fields:
+                  - label: "Toggle"
+                    name: "TOGGLE"
+                    widget: "string"
+
+              - label: "Hero"
+                name: "HERO"
+                widget: "object"
+                fields:
+                  - label: "Line 1"
+                    name: "LINE_1"
+                    widget: "string"
+
+                  - label: "Line 2"
+                    name: "LINE_2"
+                    widget: "string"
+
+                  - label: "Line 3"
+                    name: "LINE_3"
+                    widget: "string"
+
+                  - label: "Line 4 - First Part"
+                    name: "LINE_4_1"
+                    widget: "string"
+
+                  - label: "Line 4 - Second Part"
+                    name: "LINE_4_2"
+                    widget: "string"
+
+          - label: "Hero Section"
+            name: "HERO"
+            widget: "object"
+            fields:
+              - label: "Line 1"
+                name: "LINE_1"
+                widget: "string"
+
+              - label: "Line 2"
+                name: "LINE_2"
+                widget: "string"
+
+              - label: "Line 3"
+                name: "LINE_3"
+                widget: "string"
+
+              - label: "Line 4 - First Part"
+                name: "LINE_4_1"
+                widget: "string"
+
+              - label: "Line 4 - Second Part"
+                name: "LINE_4_2"
+                widget: "string"
+
+              - label: "Universe Link"
+                name: "UNIVERSE"
+                widget: "string"
+
+              - label: "Contact Link"
+                name: "CONTACT"
+                widget: "string"
+
+          - label: "Hospitality"
+            name: "HOSPITALITY"
+            widget: "object"
+            fields:
+              - label: "Title 1"
+                name: "TITLE_1"
+                widget: "string"
+
+              - label: "Title 2"
+                name: "TITLE_2"
+                widget: "string"
+
+              - label: "Description"
+                name: "DESCRIPTION"
+                widget: "text"
+
+              - label: "Call to Action"
+                name: "CTA"
+                widget: "string"
+
+          - label: "Create / Concept Lab"
+            name: "CREATE"
+            widget: "object"
+            fields:
+              - label: "Title 1"
+                name: "TITLE_1"
+                widget: "string"
+
+              - label: "Title 2"
+                name: "TITLE_2"
+                widget: "list"
+                field:
+                  label: "Title Line"
+                  name: "line"
+                  widget: "string"
+
+              - label: "Description"
+                name: "DESCRIPTION"
+                widget: "text"
+
+              - label: "Roles"
+                name: "ROLES"
+                widget: "list"
+                field:
+                  label: "Role"
+                  name: "role"
+                  widget: "string"
+
+          - label: "Services"
+            name: "SERVICES"
+            widget: "object"
+            fields:
+              - label: "Title"
+                name: "TITLE"
+                widget: "string"
+
+              - label: "Heading"
+                name: "HEADING"
+                widget: "list"
+                field:
+                  label: "Heading Line"
+                  name: "line"
+                  widget: "string"
+
+              - label: "Service Items"
+                name: "ITEMS"
+                widget: "list"
+                summary: "{{fields.TITLE}}"
+                fields:
+                  - label: "Title"
+                    name: "TITLE"
+                    widget: "string"
+
+                  - label: "Description"
+                    name: "DESCRIPTION"
+                    widget: "text"
+
+              - label: "Call to Action"
+                name: "CTA"
+                widget: "string"
+
+          - label: "About"
+            name: "ABOUT"
+            widget: "object"
+            fields:
+              - label: "Heading"
+                name: "HEADING"
+                widget: "string"
+
+              - label: "Name"
+                name: "NAME"
+                widget: "string"
+
+              - label: "Role"
+                name: "ROLE"
+                widget: "string"
+
+              - label: "Biography 1"
+                name: "BIO_1"
+                widget: "text"
+
+              - label: "Biography 2"
+                name: "BIO_2"
+                widget: "text"
+
+              - label: "Biography 3"
+                name: "BIO_3"
+                widget: "text"
+
+          - label: "Journal"
+            name: "JOURNAL"
+            widget: "object"
+            fields:
+              - label: "Heading"
+                name: "HEADING"
+                widget: "string"
+
+              - label: "Subheading"
+                name: "SUBHEADING"
+                widget: "string"
+
+              - label: "Description"
+                name: "DESCRIPTION"
+                widget: "text"
+
+              - label: "Email"
+                name: "EMAIL"
+                widget: "object"
+                fields:
+                  - label: "Placeholder"
+                    name: "PLACEHOLDER"
+                    widget: "string"
+
+                  - label: "Name"
+                    name: "NAME"
+                    widget: "string"
+
+                  - label: "Type"
+                    name: "TYPE"
+                    widget: "string"
+
+              - label: "Button"
+                name: "BUTTON"
+                widget: "string"
+
+          - label: "Contact"
+            name: "CONTACT"
+            widget: "object"
+            fields:
+              - label: "Heading 1"
+                name: "HEADING1"
+                widget: "string"
+
+              - label: "Heading 2"
+                name: "HEADING2"
+                widget: "string"
+
+              - label: "Contact Links"
+                name: "LINKS"
+                widget: "list"
+                summary: "{{fields.label}}"
+                fields:
+                  - label: "Name"
+                    name: "name"
+                    widget: "string"
+
+                  - label: "Label"
+                    name: "label"
+                    widget: "string"
+
+                  - label: "URL"
+                    name: "href"
+                    widget: "string"
+
+                  - label: "Target"
+                    name: "target"
+                    widget: "string"
+
+                  - label: "Rel"
+                    name: "rel"
+                    widget: "string"
