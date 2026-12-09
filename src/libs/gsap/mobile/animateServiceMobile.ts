@@ -17,6 +17,7 @@ export const animateServiceMobile = (section: HTMLElement) => {
   // Estado inicial
   gsap.set(serviceImages, {
     xPercent: 60,
+    opacity: 1,
   });
 
   console.log(serviceImages);
@@ -47,6 +48,14 @@ export const animateServiceMobile = (section: HTMLElement) => {
   //   0,
   // );
 
+  tl.set(
+    serviceImages,
+    {
+      opacity: 0,
+    },
+    32,
+  );
+
   // Movimiento horizontal de las imágenes
   tl.fromTo(
     serviceImages,
@@ -76,9 +85,9 @@ export const animateServiceMobile = (section: HTMLElement) => {
   );
 
   // Aparición de los textos
-  if (showText) {
-    tl.call(() => showText.play(), [], showText.position);
-  }
+  // if (showText) {
+  //   tl.call(() => showText.play(), [], showText.position);
+  // }
 
   return tl;
 };
