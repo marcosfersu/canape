@@ -72,7 +72,7 @@ export const animateServiceMobile = (section: HTMLElement) => {
       duration: 10,
       ease: "none",
     },
-    20,
+    23,
   );
 
   // Aparición de los textos
