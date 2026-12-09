@@ -55,7 +55,7 @@ export const animateServiceMobile = (section: HTMLElement) => {
     },
     {
       xPercent: -100,
-      duration: 30,
+      duration: 33,
       ease: "none",
     },
     0,
