@@ -12,6 +12,8 @@ export const animateHeroMobile = (section: HTMLElement) => {
   const headerBox = document.querySelector(".header-box") as HTMLElement;
   const headerMood = document.querySelector(".header-mood") as HTMLElement;
 
+  const bg = document.querySelector(".hero-bg") as HTMLElement;
+
   const mainNavigation = document.querySelector(
     "#main-navigation",
   ) as HTMLElement;
@@ -23,6 +25,12 @@ export const animateHeroMobile = (section: HTMLElement) => {
   const headerElements = [header, headerBox].filter(
     (el): el is HTMLElement => el !== null,
   );
+
+  // Intro callbacks
+  gsap.delayedCall(0.3, () => {
+    gsap.set(bg, { opacity: 0, display: "none" });
+    animateHeroTyping(0.3, 0.04, 0.35, 8);
+  });
 
   // Estado inicial del header
   gsap.set(headerElements, { opacity: 0, x: 100 });
