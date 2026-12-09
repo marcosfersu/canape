@@ -48,14 +48,6 @@ export const animateServiceMobile = (section: HTMLElement) => {
   //   0,
   // );
 
-  tl.set(
-    serviceImages,
-    {
-      opacity: 0,
-    },
-    32,
-  );
-
   // Movimiento horizontal de las imágenes
   tl.fromTo(
     serviceImages,
@@ -68,6 +60,14 @@ export const animateServiceMobile = (section: HTMLElement) => {
       ease: "none",
     },
     0,
+  );
+
+  tl.set(
+    serviceImages,
+    {
+      opacity: 0,
+    },
+    24,
   );
 
   // Entrada del contenido
@@ -85,9 +85,9 @@ export const animateServiceMobile = (section: HTMLElement) => {
   );
 
   // Aparición de los textos
-  // if (showText) {
-  //   tl.call(() => showText.play(), [], showText.position);
-  // }
+  if (showText) {
+    tl.call(() => showText.play(), [], showText.position);
+  }
 
   return tl;
 };
