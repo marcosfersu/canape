@@ -15,7 +15,7 @@ export const positionsMobile = {
   create: [41, 65],
   service: [65, 111],
   about: [111, 150],
-  journal: [150, 160],
-  contact: [160, 190],
-  loop: [190, 200],
+  journal: [150, 165],
+  contact: [165, 195],
+  loop: [195, 205],
 } as const;

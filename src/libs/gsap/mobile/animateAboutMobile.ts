@@ -104,7 +104,7 @@ export const animateAboutMobile = (section: HTMLElement) => {
     },
     {
       y: "0",
-      duration: 10,
+      duration: 15,
       ease: "none",
     },
     13,
