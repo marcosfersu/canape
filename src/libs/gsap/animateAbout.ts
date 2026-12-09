@@ -74,7 +74,7 @@ export const animateAbout = (
     img,
     {
       clipPath: "inset(0% 0% 0% 0%)",
-      duration: 3,
+      duration: 5,
       ease: "none",
     },
     start,
@@ -83,7 +83,7 @@ export const animateAbout = (
   tl.to(
     description,
     {
-      y: "-100vw",
+      y: "-110vw",
       ease: "none",
       duration: 20,
     },
