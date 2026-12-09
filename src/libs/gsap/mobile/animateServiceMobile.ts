@@ -48,18 +48,18 @@ export const animateServiceMobile = (section: HTMLElement) => {
   // );
 
   // Movimiento horizontal de las imágenes
-  tl.fromTo(
-    serviceImages,
-    {
-      xPercent: 60,
-    },
-    {
-      xPercent: -100,
-      duration: 33,
-      ease: "none",
-    },
-    0,
-  );
+  // tl.fromTo(
+  //   serviceImages,
+  //   {
+  //     xPercent: 60,
+  //   },
+  //   {
+  //     xPercent: -100,
+  //     duration: 33,
+  //     ease: "none",
+  //   },
+  //   0,
+  // );
 
   // Entrada del contenido
   tl.fromTo(
