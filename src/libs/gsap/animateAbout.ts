@@ -47,7 +47,7 @@ export const animateAbout = (
       duration: 12,
       ease: "none",
     },
-    start,
+    start - 2,
   );
 
   tl.to(
@@ -57,7 +57,7 @@ export const animateAbout = (
       duration: 10,
       ease: "none",
     },
-    start,
+    start - 2,
   );
   // -tl.set(img, { opacity: 1 }, start);
   tl.to(
@@ -67,7 +67,7 @@ export const animateAbout = (
       duration: 10,
       ease: "none",
     },
-    start,
+    start - 2,
   );
 
   tl.to(
@@ -77,7 +77,7 @@ export const animateAbout = (
       duration: 4,
       ease: "none",
     },
-    start,
+    start - 2,
   );
 
   // tl.to(
