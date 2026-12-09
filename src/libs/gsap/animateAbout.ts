@@ -74,18 +74,31 @@ export const animateAbout = (
     img,
     {
       clipPath: "inset(0% 0% 0% 0%)",
-      duration: 5,
+      duration: 4,
       ease: "none",
     },
     start,
   );
 
-  tl.to(
+  // tl.to(
+  //   description,
+  //   {
+  //     y: "-120vw",
+  //     ease: "none",
+  //     duration: 20,
+  //   },
+  //   start + 8,
+  // );
+
+  tl.fromTo(
     description,
     {
-      y: "-110vw",
+      yPercent: 10,
+    },
+    {
+      yPercent: -100,
       ease: "none",
-      duration: 20,
+      duration: 15,
     },
     start + 8,
   );
