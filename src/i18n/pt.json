@@ -99,6 +99,9 @@
     "HEADING": "Canapé Journal",
     "SUBHEADING": "Do conceito à mesa",
     "DESCRIPTION": "INSCREVA-SE NA NOSSA NEWSLETTER E RECEBA AS MELHORES NOVIDADES",
+    "SENDING": "Enviando...",
+    "SUCCESS": "Obrigado por se inscrever!",
+    "ERROR": "Ocorreu um erro.",
     "EMAIL": {
       "PLACEHOLDER": "SEUEMAIL@GMAIL.COM",
       "NAME": "email",

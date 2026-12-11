@@ -27,6 +27,9 @@ const i18n = getI18N({ currentLocale });
 
       <form
         id="journal-form"
+        data-sending={i18n.JOURNAL.SENDING}
+        data-success={i18n.JOURNAL.SUCCESS}
+        data-error={i18n.JOURNAL.ERROR}
         class="lg:max-w-lg px-10 w-full flex items-center gap-5 flex-col show-element"
       >
         <input
@@ -84,7 +87,7 @@ const i18n = getI18N({ currentLocale });
 
     if (typeof email !== "string") return;
 
-    message.textContent = "Sending...";
+    message.textContent = form.dataset.sending || "";
     message.className = "text-sm uppercase";
 
     if (submitButton) submitButton.disabled = true;
@@ -101,31 +104,18 @@ const i18n = getI18N({ currentLocale });
         }),
       });
 
-      const responseText = await response.text();
-
-      let result;
-
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        throw new Error(
-          `Invalid PHP response (HTTP ${response.status}): ${responseText}`,
-        );
-      }
+      const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error || `PHP returned HTTP ${response.status}`);
+        throw new Error();
       }
 
-      message.textContent = "Thank you for subscribing!";
+      message.textContent = form.dataset.success || "";
       message.className = "text-sm uppercase text-green-700";
 
       form.reset();
-    } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : "Unknown error";
-
-      message.textContent = errorMessage;
+    } catch {
+      message.textContent = form.dataset.error || "";
       message.className = "text-sm uppercase text-red-600";
     } finally {
       if (submitButton) submitButton.disabled = false;

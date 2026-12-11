@@ -3,6 +3,9 @@
 
 header('Content-Type: application/json; charset=utf-8');
 
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 function respond(int $status, array $data): void
 {
     http_response_code($status);
@@ -10,62 +13,14 @@ function respond(int $status, array $data): void
     exit;
 }
 
-// Solo POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    respond(405, ['error' => 'Método no permitido.']);
-}
-
-// Leer datos
-$data = json_decode(file_get_contents('php://input'), true);
-
-if (!is_array($data)) {
-    respond(400, ['error' => 'Solicitud inválida.']);
-}
-
-// Email
-$email = trim($data['email'] ?? '');
-
-// Honeypot anti-spam
-if (!empty($data['website'])) {
-    respond(200, ['success' => true]);
-}
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    respond(400, ['error' => 'Correo electrónico inválido.']);
-}
-
-// Configuración externa
-$configPath = dirname(__DIR__, 2) . '/resend-config.php';
-
-error_log('Canape: iniciando procesamiento POST');
-
-error_log('Canape: config existe: ' . (file_exists($configPath) ? 'SI' : 'NO'));
-
-if (!file_exists($configPath)) {
-    error_log('Canape: no se encuentra el archivo de configuración: ' . $configPath);
-    respond(500, ['error' => 'Error de configuración.']);
-}
-
-$config = require $configPath;
-$apiKey = trim($config['api_key'] ?? '');
-
-error_log('Canape: API key cargada: ' . (!empty($apiKey) ? 'SI' : 'NO'));
-
-if ($apiKey === '') {
-    respond(500, ['error' => 'API Key no configurada.']);
-}
-
-// Comprobar cURL
-if (!function_exists('curl_init')) {
-    respond(500, ['error' => 'cURL no está disponible.']);
-}
-
-error_log('Canape: cURL disponible: ' . (function_exists('curl_init') ? 'SI' : 'NO'));
-
-// Enviar email mediante Resend
-function sendResendEmail(string $apiKey, array $payload): array
+function sendResendEmail(string $apiKey, array $payload): bool
 {
     $ch = curl_init('https://api.resend.com/emails');
+
+    if ($ch === false) {
+        error_log('Canape Journal: cURL initialization failed.');
+        return false;
+    }
 
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
@@ -88,30 +43,80 @@ function sendResendEmail(string $apiKey, array $payload): array
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
     if ($response === false) {
-        $error = curl_error($ch);
+        error_log('Canape Journal: cURL request failed: ' . curl_error($ch));
         curl_close($ch);
-
-        error_log('Resend CURL error: ' . $error);
-
-        return ['success' => false];
+        return false;
     }
 
     curl_close($ch);
 
     if ($httpCode < 200 || $httpCode >= 300) {
-        error_log('Resend error: ' . $response);
-        return ['success' => false];
+        error_log('Canape Journal: Resend returned HTTP ' . $httpCode);
+        return false;
     }
 
-    return ['success' => true];
+    return true;
 }
 
 try {
 
-    // 1. Notificación para Canapé
+    // Only POST requests
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        respond(405, ['success' => false]);
+    }
+
+    // Read request
+    $data = json_decode(file_get_contents('php://input'), true);
+
+    if (!is_array($data)) {
+        respond(400, ['success' => false]);
+    }
+
+    // Email
+    $email = trim($data['email'] ?? '');
+
+    // Honeypot anti-spam
+    if (!empty($data['website'])) {
+        respond(200, ['success' => true]);
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        respond(400, ['success' => false]);
+    }
+
+    // External configuration
+    $configPath = dirname(__DIR__, 2) . '/resend-config.php';
+
+    if (!file_exists($configPath)) {
+        error_log('Canape Journal: configuration file not found.');
+        respond(500, ['success' => false]);
+    }
+
+    $config = require $configPath;
+
+    if (!is_array($config)) {
+        error_log('Canape Journal: invalid configuration format.');
+        respond(500, ['success' => false]);
+    }
+
+    $apiKey = trim($config['api_key'] ?? '');
+    $from = trim($config['from'] ?? '');
+    $to = trim($config['to'] ?? '');
+
+    if ($apiKey === '' || $from === '' || $to === '') {
+        error_log('Canape Journal: incomplete configuration.');
+        respond(500, ['success' => false]);
+    }
+
+    if (!function_exists('curl_init')) {
+        error_log('Canape Journal: cURL extension unavailable.');
+        respond(500, ['success' => false]);
+    }
+
+    // 1. Notification email
     $notification = sendResendEmail($apiKey, [
-        'from' => 'Canapé Journal <journal@holacanape.com>',
-        'to' => ['contacto@holacanape.com'],
+        'from' => $from,
+        'to' => [$to],
         'reply_to' => $email,
         'subject' => 'Nueva suscripción - Canapé Journal',
         'html' => '
@@ -125,15 +130,13 @@ try {
         ',
     ]);
 
-    if (!$notification['success']) {
-        respond(502, [
-            'error' => 'No se pudo enviar la notificación.'
-        ]);
+    if (!$notification) {
+        respond(502, ['success' => false]);
     }
 
-    // 2. Bienvenida para el suscriptor
+    // 2. Welcome email
     $welcome = sendResendEmail($apiKey, [
-        'from' => 'Canapé Journal <journal@holacanape.com>',
+        'from' => $from,
         'to' => [$email],
         'subject' => 'Welcome to Canapé Journal',
         'html' => '
@@ -156,22 +159,16 @@ try {
         ',
     ]);
 
-    if (!$welcome['success']) {
-        respond(502, [
-            'error' => 'No se pudo enviar el correo de bienvenida.'
-        ]);
+    if (!$welcome) {
+        respond(502, ['success' => false]);
     }
 
-    respond(200, [
-        'success' => true,
-        'message' => 'Suscripción completada.'
-    ]);
+    // Success
+    respond(200, ['success' => true]);
 
 } catch (Throwable $error) {
 
-    error_log('Canapé Journal: ' . $error->getMessage());
+    error_log('Canape Journal: internal processing error: ' . $error->getMessage());
 
-    respond(500, [
-        'error' => 'Error interno al procesar la suscripción.'
-    ]);
+    respond(500, ['success' => false]);
 }

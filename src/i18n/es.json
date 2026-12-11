@@ -105,6 +105,9 @@
       "NAME": "email",
       "TYPE": "email"
     },
+    "SENDING": "Enviando...",
+    "SUCCESS": "¡Gracias por suscribirte!",
+    "ERROR": "Hubo un error.",
     "BUTTON": "Suscribirme"
   },
   "CONTACT": {
