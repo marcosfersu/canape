@@ -120,7 +120,7 @@
       {
         "name": "mail",
         "label": "EMAIL",
-        "href": "mailto:tu-correo@example.com",
+        "href": "mailto:contacto@holacanape.com",
         "target": "_blank",
         "rel": "noopener noreferrer"
       },
