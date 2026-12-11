@@ -101,18 +101,31 @@ const i18n = getI18N({ currentLocale });
         }),
       });
 
-      const result = await response.json();
+      const responseText = await response.text();
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          `Invalid PHP response (HTTP ${response.status}): ${responseText}`,
+        );
+      }
 
       if (!response.ok || !result.success) {
-        throw new Error();
+        throw new Error(result.error || `PHP returned HTTP ${response.status}`);
       }
 
       message.textContent = "Thank you for subscribing!";
       message.className = "text-sm uppercase text-green-700";
 
       form.reset();
-    } catch {
-      message.textContent = "Something went wrong. Please try again.";
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Unknown error";
+
+      message.textContent = errorMessage;
       message.className = "text-sm uppercase text-red-600";
     } finally {
       if (submitButton) submitButton.disabled = false;

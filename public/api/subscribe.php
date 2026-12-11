@@ -37,12 +37,19 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 // Configuración externa
 $configPath = dirname(__DIR__, 2) . '/resend-config.php';
 
+error_log('Canape: iniciando procesamiento POST');
+
+error_log('Canape: config existe: ' . (file_exists($configPath) ? 'SI' : 'NO'));
+
 if (!file_exists($configPath)) {
+    error_log('Canape: no se encuentra el archivo de configuración: ' . $configPath);
     respond(500, ['error' => 'Error de configuración.']);
 }
 
 $config = require $configPath;
 $apiKey = trim($config['api_key'] ?? '');
+
+error_log('Canape: API key cargada: ' . (!empty($apiKey) ? 'SI' : 'NO'));
 
 if ($apiKey === '') {
     respond(500, ['error' => 'API Key no configurada.']);
@@ -52,6 +59,8 @@ if ($apiKey === '') {
 if (!function_exists('curl_init')) {
     respond(500, ['error' => 'cURL no está disponible.']);
 }
+
+error_log('Canape: cURL disponible: ' . (function_exists('curl_init') ? 'SI' : 'NO'));
 
 // Enviar email mediante Resend
 function sendResendEmail(string $apiKey, array $payload): array
