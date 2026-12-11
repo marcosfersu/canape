@@ -133,24 +133,45 @@ try {
     if (!$notification) {
         respond(502, ['success' => false]);
     }
+    // 2. Welcome email in the visitor's language
 
-    // 2. Welcome email
+    $locale = $data['locale'] ?? 'en';
+
+    $translations = [
+        'es' => [
+            'subject' => 'Bienvenido a Canapé Journal',
+            'title' => 'Bienvenido a Canapé Journal.',
+            'message' => 'Gracias por unirte a nuestra comunidad.',
+            'description' => 'Nos alegra tenerte aquí. Estate atento a lo que viene.',
+        ],
+        'en' => [
+            'subject' => 'Welcome to Canapé Journal',
+            'title' => 'Welcome to Canapé Journal.',
+            'message' => 'Thank you for joining our community.',
+            'description' => 'We are happy to have you here. Stay tuned for what is coming next.',
+        ],
+        'pt' => [
+            'subject' => 'Bem-vindo ao Canapé Journal',
+            'title' => 'Bem-vindo ao Canapé Journal.',
+            'message' => 'Obrigado por fazer parte da nossa comunidade.',
+            'description' => 'Estamos felizes por ter você aqui. Fique atento às novidades.',
+        ],
+    ];
+
+    // Fallback to English if the locale is invalid
+    $translation = $translations[$locale] ?? $translations['en'];
+
     $welcome = sendResendEmail($apiKey, [
         'from' => $from,
         'to' => [$email],
-        'subject' => 'Welcome to Canapé Journal',
+        'subject' => $translation['subject'],
         'html' => '
             <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 24px; color: #333;">
-                <h1>Welcome to Canapé Journal.</h1>
+                <h1>' . htmlspecialchars($translation['title'], ENT_QUOTES, 'UTF-8') . '</h1>
 
-                <p>
-                    Thank you for joining our community.
-                </p>
+                <p>' . htmlspecialchars($translation['message'], ENT_QUOTES, 'UTF-8') . '</p>
 
-                <p>
-                    We are happy to have you here.
-                    Stay tuned for what is coming next.
-                </p>
+                <p>' . htmlspecialchars($translation['description'], ENT_QUOTES, 'UTF-8') . '</p>
 
                 <p style="margin-top: 40px; font-size: 12px; color: #999;">
                     Canapé Journal — Canapé

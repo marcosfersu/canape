@@ -30,6 +30,7 @@ const i18n = getI18N({ currentLocale });
         data-sending={i18n.JOURNAL.SENDING}
         data-success={i18n.JOURNAL.SUCCESS}
         data-error={i18n.JOURNAL.ERROR}
+        data-locale={currentLocale}
         class="lg:max-w-lg px-10 w-full flex items-center gap-5 flex-col show-element"
       >
         <input
@@ -101,6 +102,7 @@ const i18n = getI18N({ currentLocale });
         body: JSON.stringify({
           email,
           website,
+          locale: form.dataset.locale,
         }),
       });
 
