@@ -7,6 +7,7 @@ interface Props {
   mobileProgress?: number;
   mobileDuration?: number;
   blank?: boolean;
+  asButton?: boolean;
 }
 
 const {
@@ -17,24 +18,37 @@ const {
   mobileProgress = 0,
   mobileDuration = 30,
   blank = false,
+  asButton = false,
 } = Astro.props;
 ---
 
-<a
-  class:list={[
-    "font-altesse animated-link text-2xl lowercase inline cursor-pointer",
-    className,
-  ]}
-  data-offset={dataOffset}
-  data-mobile-target={mobileTarget}
-  data-mobile-progress={mobileProgress}
-  data-mobile-duration={mobileDuration}
-  href={href}
-  target={`${blank} && "_blank"`}
-  rel="noopener noreferrer"
->
-  <slot />
-</a>
+{asButton ? (
+  <button
+    type="submit"
+    class:list={[
+      "font-altesse animated-link text-2xl lowercase inline cursor-pointer",
+      className,
+    ]}
+  >
+    <slot />
+  </button>
+) : (
+  <a
+    class:list={[
+      "font-altesse animated-link text-2xl lowercase inline cursor-pointer",
+      className,
+    ]}
+    data-offset={dataOffset}
+    data-mobile-target={mobileTarget}
+    data-mobile-progress={mobileProgress}
+    data-mobile-duration={mobileDuration}
+    href={href}
+    target={`${blank} && "_blank"`}
+    rel="noopener noreferrer"
+  >
+    <slot />
+  </a>
+)}
 
 <style>
   .animated-link {

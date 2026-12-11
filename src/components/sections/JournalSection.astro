@@ -14,6 +14,7 @@ const i18n = getI18N({ currentLocale });
         <h2 class="lg:text-[12rem] leading-relaxed text-6xl md:text-8xl font-altesse font-light">
           Canapé Journal
         </h2>
+
         <div class="max-w-md px-2 w-full">
           <p class="font-bold uppercase mb-5 show-text">
             {i18n.JOURNAL.SUBHEADING}
@@ -24,17 +25,97 @@ const i18n = getI18N({ currentLocale });
         </div>
       </div>
 
-      <div class="lg:max-w-lg px-10 w-full flex items-center gap-5 flex-col show-element">
+      <form
+        id="journal-form"
+        class="lg:max-w-lg px-10 w-full flex items-center gap-5 flex-col show-element"
+      >
         <input
           type="email"
           name="email"
           placeholder={i18n.JOURNAL.EMAIL.PLACEHOLDER}
           required
+          autocomplete="email"
           class="text-center placeholder:text-center text-xl w-full placeholder:text-custom-red focus:placeholder:text-custom-red/20 border-b focus:outline-none focus:shadow-[inset_0_-1px_0_0_var(--color-custom-red)]"
         />
-        <Button>{i18n.JOURNAL.BUTTON}</Button>
+
+        <!-- Honeypot anti-spam -->
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="absolute left-[-9999px]"
+        />
+
+        <Button asButton>{i18n.JOURNAL.BUTTON}</Button>
+
+        <p
+          id="journal-message"
+          class="text-sm uppercase"
+          role="status"
+          aria-live="polite"
+        ></p>
+
         <ArrowIcon class="text-custom-red size-14 mt-10" />
-      </div>
+      </form>
     </div>
   </section>
 </div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#journal-form");
+  const message =
+    document.querySelector<HTMLParagraphElement>("#journal-message");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form || !message) return;
+
+    const submitButton = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"], button:not([type])',
+    );
+
+    const formData = new FormData(form);
+
+    const email = formData.get("email");
+    const website = formData.get("website");
+
+    if (typeof email !== "string") return;
+
+    message.textContent = "Sending...";
+    message.className = "text-sm uppercase";
+
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const response = await fetch("/api/subscribe.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          website,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error();
+      }
+
+      message.textContent = "Thank you for subscribing!";
+      message.className = "text-sm uppercase text-green-700";
+
+      form.reset();
+    } catch {
+      message.textContent = "Something went wrong. Please try again.";
+      message.className = "text-sm uppercase text-red-600";
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+</script>
