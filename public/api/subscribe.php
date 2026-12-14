@@ -139,22 +139,22 @@ try {
 
     $translations = [
         'es' => [
-            'subject' => 'Bienvenido a Canapé Journal',
-            'title' => 'Bienvenido a Canapé Journal.',
-            'message' => 'Gracias por unirte a nuestra comunidad.',
-            'description' => 'Nos alegra tenerte aquí. Estate atento a lo que viene.',
+            'subject' => 'ya sos parte del universo canapé ✦',
+            'title' => '¡Ya sos parte del universo Canapé! ✦',
+            'message' => '¡Hola! Gracias por sumarte a nuestro newsletter.',
+            'description' => 'Por acá vas a recibir ideas, hallazgos y pequeñas obsesiones sobre todo lo que nos inspira: los espacios, los encuentros, los objetos, los sabores y las formas de compartir. Nos leemos pronto ✹',
         ],
         'en' => [
-            'subject' => 'Welcome to Canapé Journal',
-            'title' => 'Welcome to Canapé Journal.',
-            'message' => 'Thank you for joining our community.',
-            'description' => 'We are happy to have you here. Stay tuned for what is coming next.',
+            'subject' => 'You are now part of the Canapé universe ✦',
+            'title' => 'You are now part of the Canapé universe! ✦',
+            'message' => 'Hello! Thank you for subscribing to our newsletter.',
+            'description' => 'Here you will find ideas, discoveries and little obsessions about everything that inspires us: spaces, gatherings, objects, flavors and ways of sharing. Talk soon ✹',
         ],
         'pt' => [
-            'subject' => 'Bem-vindo ao Canapé Journal',
-            'title' => 'Bem-vindo ao Canapé Journal.',
-            'message' => 'Obrigado por fazer parte da nossa comunidade.',
-            'description' => 'Estamos felizes por ter você aqui. Fique atento às novidades.',
+            'subject' => 'Você já faz parte do universo Canapé ✦',
+            'title' => 'Você já faz parte do universo Canapé! ✦',
+            'message' => 'Olá! Obrigado por se inscrever na nossa newsletter.',
+            'description' => 'Por aqui você vai receber ideias, descobertas e pequenas obsessões sobre tudo o que nos inspira: os espaços, os encontros, os objetos, os sabores e as formas de compartilhar. Até breve ✹',
         ],
     ];
 

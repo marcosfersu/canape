@@ -32,7 +32,7 @@ const nav = [
     data: "service",
     offset: 7.3,
     mobileTarget: ".service-text",
-    mobileProgress: 28,
+    mobileProgress: 26,
     mobileDuration: 30,
   },
   {
@@ -41,7 +41,16 @@ const nav = [
     data: "about",
     offset: 8,
     mobileTarget: ".about-description",
-    mobileProgress: 32,
+    mobileProgress: 9,
+    mobileDuration: 30,
+  },
+  {
+    key: "JOURNAL",
+    href: "#journal-section",
+    data: "journal",
+    offset: 8.7,
+    mobileTarget: ".journal-section",
+    mobileProgress: 30,
     mobileDuration: 32,
   },
   {
@@ -460,7 +469,6 @@ const nav = [
         const mobileProgress = Number(link.dataset.mobileProgress ?? 0);
         const mobileDuration = Number(link.dataset.mobileDuration ?? 30);
 
-        console.log(link, "offset");
 
         scrollToSection(
           section,

@@ -90,7 +90,7 @@ export const animateHospitalityMobile = (section: HTMLElement) => {
       duration: 10,
       ease: "none",
     },
-    25,
+    20,
   );
 
   const showText = animateShowText(section, 15);

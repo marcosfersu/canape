@@ -110,7 +110,7 @@ export const animateCreateMobile = (section: HTMLElement) => {
         "--pseudo-tx-after": "-1rem",
         duration: 0.5,
       },
-      6,
+      12,
     );
 
     tl.to(

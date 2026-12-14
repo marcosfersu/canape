@@ -20,8 +20,6 @@ export const animateServiceMobile = (section: HTMLElement) => {
     opacity: 1,
   });
 
-  console.log(serviceImages);
-
   gsap.set(serviceText, {
     y: window.innerHeight,
   });
@@ -81,7 +79,7 @@ export const animateServiceMobile = (section: HTMLElement) => {
       duration: 10,
       ease: "none",
     },
-    24,
+    20,
   );
 
   // Aparición de los textos

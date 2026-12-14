@@ -62,10 +62,10 @@ export const animateContactMobile = (section: HTMLElement) => {
   tl.fromTo(
     images,
     {
-      xPercent: 300,
+      xPercent: 250,
     },
     {
-      xPercent: -300,
+      xPercent: -250,
       duration: 30,
       ease: "none",
     },
@@ -92,7 +92,7 @@ export const animateContactMobile = (section: HTMLElement) => {
       duration: 10,
       ease: "none",
     },
-    22,
+    20,
   );
 
   const showText = animateShowText(section, 15);

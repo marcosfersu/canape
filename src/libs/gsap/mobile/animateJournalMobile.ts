@@ -7,6 +7,16 @@ export const animateJournalMobile = (section: HTMLElement) => {
   const wrapper = section.parentElement as HTMLElement;
   const text = section.querySelector(".journal-text");
 
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: wrapper,
+      start: "top bottom",
+      end: "bottom bottom",
+      scrub: 1,
+    },
+  });
+};
   // const showText = animateShowText(section, start + duration / 2);
 
   // if (!showText) return;
@@ -38,4 +48,4 @@ export const animateJournalMobile = (section: HTMLElement) => {
   //   },
   //   0,
   // );
-};
+

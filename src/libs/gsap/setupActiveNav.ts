@@ -5,6 +5,7 @@ const positionsNav = {
   create: [positions.create[0] + 2, positions.create[1] + 2],
   service: [positions.service[0] + 2, positions.service[1] + 2],
   about: [positions.about[0] + 2, positions.about[1] + 2],
+  journal: [positions.journal[0] + 2, positions.journal[1] + 2],
   contact: [positions.contact[0] + 2, positions.contact[1] + 2],
   loop: [positions.loop[0] + 2, positions.loop[1] + 2],
 } as const;

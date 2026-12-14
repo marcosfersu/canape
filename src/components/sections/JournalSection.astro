@@ -7,7 +7,7 @@ const { currentLocale } = Astro;
 const i18n = getI18N({ currentLocale });
 ---
 
-<div class="journal-wrapper relative w-full lg:absolute max-lg:h-screen">
+<div class="journal-wrapper relative w-full lg:absolute max-lg:h-screen" id="journal-section">
   <section class="journal-section absolute h-screen w-full inset-0 max-lg:sticky max-lg:top-0 max-lg:inset-auto max-lg:h-screen z-10">
     <div class="journal-text absolute inset-0 z-10 flex flex-col gap-26 items-center justify-center text-center px-6 pointer-events-auto">
       <div class="max-w-6xl flex flex-col items-center justify-center">
