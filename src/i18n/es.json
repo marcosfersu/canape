@@ -1,22 +1,22 @@
 {
   "SEO_TITLE_1": "Canapé",
   "SEO_TITLE_2": "- Estudio creativo de eventos y hospitalidad",
-  "SEO_DESCRIPTION": "Estudio creativo de Mendoza especializado en eventos, experiencias de marca y hospitalidad. Creamos experiencias con identidad que conectan personas y culturas.",
+  "SEO_DESCRIPTION": "Estudio creativo de Mendoza especializado en eventos, experiencias de marca y hospitalidad. Creamos experiencias con identidad que conectan personas y culturas",
   "SEO": {
-    "HOME_TITLE": "Canapé - Estudio creativo de eventos y hospitalidad",
-    "HOME_DESCRIPTION": "Estudio creativo de Mendoza especializado en eventos, experiencias de marca y hospitalidad.",
-    "UNIVERSE_TITLE": "Universo - Canapé",
-    "UNIVERSE_DESCRIPTION": "Descubrí el universo de Canapé, un estudio creativo especializado en eventos, experiencias y hospitalidad.",
-    "CONTACT_TITLE": "Contacto - Canapé",
-    "CONTACT_DESCRIPTION": "Contactate con Canapé para crear eventos, experiencias de marca y propuestas de hospitalidad.",
-    "LEGAL_NOTICE_TITLE": "Aviso legal - Canapé",
-    "LEGAL_NOTICE_DESCRIPTION": "Consultá las condiciones legales y las responsabilidades relacionadas con el uso del sitio web de Canapé.",
     "PRIVACY_POLICY_TITLE": "Política de privacidad - Canapé",
+    "UNIVERSE_DESCRIPTION": "Descubrí el universo de Canapé, un estudio creativo especializado en eventos, experiencias y hospitalidad.",
     "PRIVACY_POLICY_DESCRIPTION": "Conocé cómo Canapé recopila, utiliza y protege los datos personales de los usuarios.",
     "COOKIES_TITLE": "Política de cookies - Canapé",
     "COOKIES_DESCRIPTION": "Conocé cómo se utilizan las cookies y tecnologías similares en el sitio web de Canapé.",
+    "LEGAL_NOTICE_TITLE": "Aviso legal - Canapé",
+    "HOME_TITLE": "Canapé - Estudio creativo de eventos y hospitalidad",
+    "CONTACT_TITLE": "Contacto - Canapé",
     "ERROR_404_TITLE": "404 Página no encontrada - Canapé",
-    "ERROR_404_DESCRIPTION": "La página que buscás no existe o no está disponible. Volvé al inicio o contactate con Canapé."
+    "LEGAL_NOTICE_DESCRIPTION": "Consultá las condiciones legales y las responsabilidades relacionadas con el uso del sitio web de Canapé.",
+    "HOME_DESCRIPTION": "Estudio creativo de Mendoza especializado en eventos, experiencias de marca y hospitalidad.",
+    "CONTACT_DESCRIPTION": "Contactate con Canapé para crear eventos, experiencias de marca y propuestas de hospitalidad.",
+    "ERROR_404_DESCRIPTION": "La página que buscás no existe o no está disponible. Volvé al inicio o contactate con Canapé.",
+    "UNIVERSE_TITLE": "Universo - Canapé"
   },
   "HEADER": {
     "NAVIGATION": {
@@ -65,13 +65,24 @@
   },
   "CREATE": {
     "TITLE_1": "DEL CONCEPTO A LA MESA",
-    "TITLE_2": ["No hacemos eventos,", "creamos universos"],
+    "TITLE_2": [
+      "No hacemos eventos,",
+      "creamos universos"
+    ],
     "DESCRIPTION": "Desde el Concept Lab gestionamos y desarrollamos identidades para terceros, transformando ideas en experiencias tangibles que la gente recuerda.",
-    "ROLES": ["Curaduría", "Dirección de Arte", "Producción", "Logística"]
+    "ROLES": [
+      "Curaduría",
+      "Dirección de Arte",
+      "Producción",
+      "Logística"
+    ]
   },
   "SERVICES": {
     "TITLE": "NUESTROS SERVICIOS",
-    "HEADING": ["Damos forma", "a cada idea"],
+    "HEADING": [
+      "Damos forma",
+      "a cada idea"
+    ],
     "ITEMS": [
       {
         "TITLE": "diseño & producción integral de eventos",
@@ -88,7 +99,6 @@
     ],
     "CTA": "Contanos tu idea"
   },
-
   "ABOUT": {
     "HEADING": "Detrás de Canapé",
     "NAME": "Esteban Bravo",
